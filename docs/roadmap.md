@@ -1,37 +1,46 @@
 # AI ModKit — Roadmap
 
-**Status:** Draft  
+**Status:** Active draft  
 **Planning baseline:** 2026-12-29
 
 This roadmap describes intended milestones. Dates and scope are provisional and will be revised as implementation and platform research progress.
 
-## Guiding approach
+## Locked project decisions
 
-Validate the smallest useful architecture before building a marketplace or supporting many platforms. Each milestone should produce a demonstrable result, tests and documentation.
+- Licence: Apache-2.0.
+- Language: TypeScript.
+- Extension framework: WXT.
+- UI: React.
+- Build tooling: Vite through WXT.
+- Package manager: pnpm.
+- Initial browsers: Chrome and Microsoft Edge.
+- Initial mod format: declarative manifests, settings and scoped CSS.
 
 ## Phase 0 — Research and specification
 
 **Goal:** Turn the concept into implementable contracts.
 
-- [ ] Confirm the first browser and platform support target.
-- [ ] Research browser extension constraints and platform integration options.
+- [x] Select the initial language and extension framework.
+- [x] Select the initial browser targets.
+- [x] Establish the licence.
 - [ ] Define the initial manifest schema.
 - [ ] Define the adapter contract and capability model.
 - [ ] Define the first permission model.
-- [ ] Record key decisions as ADRs.
+- [ ] Record remaining architectural decisions as ADRs.
 
-**Exit criteria:** Reviewed architecture, initial manifest draft and a small technical feasibility report.
+**Exit criteria:** Reviewed architecture, initial manifest draft and a technical feasibility report.
 
 ## Phase 1 — Browser proof of concept
 
 **Goal:** Demonstrate a reversible customization on one platform.
 
-- [ ] Scaffold the browser extension.
-- [ ] Detect the supported platform.
+- [x] Create the initial WXT + React workspace scaffold.
+- [ ] Detect ChatGPT in a content script.
 - [ ] Inject a minimal, scoped style modification.
 - [ ] Add a reliable enable/disable mechanism.
 - [ ] Persist local user preferences.
 - [ ] Test behavior across navigation and page updates.
+- [ ] Verify builds in Chrome and Edge.
 
 **Exit criteria:** A user can enable and disable a simple visual modification without breaking the host interface.
 
