@@ -2,9 +2,9 @@
 
 **An open-source modding framework for customizing and extending AI application interfaces.**
 
-AI ModKit is an early-stage project exploring a shared, extensible way to customize supported AI applications. It aims to give users more control over their AI interfaces and give developers a consistent foundation for building and distributing modifications.
+AI ModKit explores a shared, extensible way to customize supported AI applications. It aims to give users more control over their AI interfaces and give developers a consistent foundation for building and distributing modifications.
 
-> **Project status:** Planning and architecture. The repository currently contains project documentation; a working runtime or browser extension has not yet been released.
+> **Project status:** Early implementation scaffold. The repository contains project documentation and the initial browser-extension workspace. The mod runtime, platform adapter and package loader are not yet implemented.
 
 ## Why AI ModKit?
 
@@ -20,9 +20,11 @@ AI ModKit aims to explore a more structured alternative:
 
 ## Project direction
 
-The initial direction is to build a browser-based proof of concept for ChatGPT, then investigate Claude and additional platforms. Desktop and terminal applications require separate integration strategies and will be evaluated individually.
+The first implementation target is a browser extension for **Chrome and Microsoft Edge**, beginning with ChatGPT web. The architecture should remain portable enough to evaluate Firefox and other browser-based AI applications later. Desktop and terminal applications require separate integration strategies.
 
-The proposed architecture has five main parts:
+## Architecture
+
+The proposed system has five main parts:
 
 1. **Mod Manager** — install, enable, disable, configure and remove modifications.
 2. **Core Runtime** — validate packages, manage lifecycle, resolve compatibility and handle failures.
@@ -30,56 +32,68 @@ The proposed architecture has five main parts:
 4. **Platform Adapters** — platform-specific detection and integration.
 5. **Mod Registry** — discover and distribute versioned modifications.
 
-See [Architecture](docs/architecture.md) for the current proposal and [Roadmap](docs/roadmap.md) for planned milestones.
+See [Architecture](docs/architecture.md), [Roadmap](docs/roadmap.md) and [Security Principles](docs/security.md).
 
-## Initial scope
+## Technology
 
-The first milestone is deliberately narrow: prove that a supported browser platform can be detected and a compatible, independently packaged declarative modification can be loaded and disabled safely.
+| Area | Choice |
+|---|---|
+| Language | TypeScript |
+| Browser extension framework | WXT |
+| UI | React |
+| Build tooling | Vite, managed through WXT |
+| Package manager | pnpm |
+| Testing | Vitest (planned) |
+| Initial browsers | Chrome and Microsoft Edge |
 
-The initial proof of concept is expected to explore:
-
-- ChatGPT web integration
-- A validated mod manifest
-- A small runtime and lifecycle manager
-- CSS-based theme and layout modifications
-- Enable/disable controls and persistent local settings
-- Compatibility checks and graceful failure
-
-These are goals, not currently implemented features.
+WXT is built around Vite and provides extension-specific entrypoints, manifest generation and development workflows. The core framework packages should remain independent of browser-extension APIs so future hosts can reuse the shared contracts and logic.
 
 ## Repository structure
 
 ```text
 ai-modkit/
+├── apps/
+│   └── extension/       # WXT browser extension
+├── packages/            # Shared framework packages (introduced incrementally)
 ├── docs/
-│   ├── decisions/
-│   ├── architecture.md
-│   ├── roadmap.md
-│   └── security.md
-├── README.md
-└── CONTRIBUTING.md
+│   └── decisions/       # Architecture Decision Records
+├── CONTRIBUTING.md
+├── LICENSE
+├── package.json
+├── pnpm-workspace.yaml
+└── README.md
 ```
-
-The implementation structure will be introduced when the technical choices for the first prototype are finalized.
 
 ## Current status
 
 | Area | Status |
 |---|---|
-| Product concept | Defined |
-| Initial architecture | Proposed |
-| Roadmap | Drafted |
-| Security principles | Drafted |
-| Mod manifest specification | Not yet finalized |
-| Browser extension | Not yet implemented |
-| Runtime and SDK | Not yet implemented |
-| Platform adapters | Not yet implemented |
+| Product concept and direction | Defined |
+| Initial architecture and roadmap | Documented |
+| Licence | Apache-2.0 |
+| Toolchain scaffold | Added |
+| Browser extension shell | Initial scaffold |
+| Mod manifest specification | Not finalized |
+| Core runtime and SDK | Not implemented |
+| ChatGPT adapter | Not implemented |
+| Claude adapter | Future feasibility work |
 | Registry | Future milestone |
+
+## Getting started
+
+Requirements: Node.js 20.19+ or 22.12+, and pnpm 9+.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+The extension scaffold is configured for Chrome by default. Use the WXT commands in the root package scripts to build or launch the development browser. See [apps/extension/README.md](apps/extension/README.md) for details.
 
 ## Contributing
 
-The project is in its early design stage. Feedback on architecture, platform integration, compatibility, security and developer experience is welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a proposal.
+The project is in early development. Feedback on architecture, platform integration, compatibility, security and developer experience is welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a proposal.
 
 ## License
 
-No license has been selected yet. Until a license is added, the repository should be treated as having no granted open-source reuse permissions.
+AI ModKit is licensed under the [Apache License 2.0](LICENSE). Unless otherwise stated, project contributions are offered under the same licence. Third-party dependencies and community mods may have their own licences.
