@@ -1,0 +1,20 @@
+{
+  "name": "ai-modkit",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ai-modkit/extension dev",
+    "dev:edge": "pnpm --filter @ai-modkit/extension dev:edge",
+    "build": "pnpm --filter @ai-modkit/extension build",
+    "build:edge": "pnpm --filter @ai-modkit/extension build:edge",
+    "zip": "pnpm --filter @ai-modkit/extension zip",
+    "typecheck": "pnpm --filter @ai-modkit/extension typecheck"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}
