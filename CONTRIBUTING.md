@@ -2,7 +2,7 @@
 
 Thanks for your interest in AI ModKit.
 
-The project is in its early planning and architecture stage. Thoughtful feedback is welcome, especially around platform integration, extension architecture, compatibility, mod packaging and security.
+The project is in early development. Thoughtful feedback is welcome, especially around platform integration, extension architecture, compatibility, mod packaging and security.
 
 ## Before contributing
 
@@ -21,13 +21,7 @@ The project is in its early planning and architecture stage. Thoughtful feedback
 
 ## Issues and proposals
 
-Please include:
-
-- The problem or use case.
-- The platform involved.
-- Expected behavior.
-- Relevant evidence, reproduction steps or references.
-- Security or compatibility implications, where applicable.
+Please include the problem or use case, platform involved, expected behavior, relevant evidence or reproduction steps, and security or compatibility implications where applicable.
 
 For substantial architectural changes, open an issue or discussion before submitting a large implementation.
 
@@ -40,6 +34,8 @@ For substantial architectural changes, open an issue or discussion before submit
 - Do not include secrets, tokens, personal data or conversation contents.
 - Do not add remote executable-code loading or broad permissions without an explicit security proposal.
 
+Unless a contribution is explicitly identified otherwise, contributions submitted for inclusion are offered under the repository's Apache License 2.0 terms, as described in that licence.
+
 ## Project status
 
-Until the first implementation milestone is complete, interfaces and package formats are subject to change. Please avoid depending on undocumented internal behavior.
+Interfaces and package formats are subject to change while the first implementation is developed. Please avoid depending on undocumented internal behavior.
